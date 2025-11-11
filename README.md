@@ -1,14 +1,28 @@
-# Project
+# Source code for virtual nodes on Azure Container Instances
 
-> This repo has been populated by an initial template to help get you started. Please
-> make sure to update the content to build a great experience for community-building.
+This repository contains source code for components that are installed on the AKS cluster for [virtual nodes on Azure Container Instances](https://github.com/microsoft/virtualnodesOnAzureContainerInstances).
 
-As the maintainer of this project, please make a few updates:
+Virtual nodes on Azure Container Instances is an evolution on the existing [virtual nodes](https://learn.microsoft.com/en-us/azure/aks/virtual-nodes) offering for Azure Kubernetes Service (AKS). It has been re-implemented from the ground up to be closer to vanilla K8s and remove limitations of the prior implementation, while also allowing deeper integration with the existing container offerings in Azure Container Instances.
 
-- Improving this README.MD file to provide a great experience
-- Updating SUPPORT.MD with content about this project's support experience
-- Understanding the security reporting process in SECURITY.MD
-- Remove this section from the README
+If you just want to install and use virtual nodes on Azure Container Instances, the Helm chart and documentation on usage are located in this repository: [virtual nodes on Azure Container Instances](https://github.com/microsoft/virtualnodesOnAzureContainerInstances).
+
+## Adding missing .proto files
+
+There are a few third-party .proto files that are required for the code to work. These are not currently included in the repository. You can add these missing .proto files manually at the following paths:
+1. `/Src/ProxyCri/Src/ProxyCri/csi.proto`
+  The csi.proto file can be taken from [here](https://github.com/container-storage-interface/spec/blob/master/csi.proto).
+2. `/Src/ProxyCri/Src/VirtualCriClient/api.proto`
+  The api.proto file can be obtained from [here](https://github.com/kubernetes/kubernetes/blob/master/staging/src/k8s.io/cri-api/pkg/apis/runtime/v1/api.proto).
+3. `/Src/ProxyCri/Src/VirtualCriClient/gogo.proto`
+  The gogo.proto file can be obtained from [here](https://github.com/gogo/protobuf/blob/master/gogoproto/gogo.proto).
+
+## Building and testing
+
+The ProxyCri image can be built using Docker. To install a new Helm chart with your updated image, go to the [values.yaml in the Helm chart](https://github.com/microsoft/virtualnodesOnAzureContainerInstances/blob/main/Helm/virtualnode/values.yaml), look for `proxycriImage` under the `images` section, and update this value with the reference to your new image. After that, you can reinstall the Helm chart to test the new ProxyCri image. If you upload your new image to a private Azure Container Registry (ACR), ensure your AKS cluster identity has the AcrPull permission to that ACR.
+
+## Telemetry
+
+This software does not collect or transmit telemetry data. However, the pods you create in a virtual node are deployed on Azure Container Instances, so server-side telemetry may be generated for these requests. If that is not desirable, please refrain from using this software.
 
 ## Contributing
 

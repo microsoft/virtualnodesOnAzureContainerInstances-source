@@ -1,0 +1,91 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT license.
+
+syntax = "proto3";
+
+package vn2.v1;
+
+// Runtime service defines the public APIs for remote container runtimes
+service Vn2RuntimeExtensionService {
+    // ReadContainerLogs returns a stream of log changes for the container
+    rpc ReadContainerLogs(ReadContainerLogsRequest) returns (stream ReadContainerLogsResponse) {}
+
+    // WriteFile write file
+    rpc WriteFile(WriteFileRequest) returns (WriteFileResponse) {}
+
+    // WriteFile write file
+    rpc WriteFiles(WriteFilesRequest) returns (WriteFilesResponse) {}
+    
+    // Get host info
+    rpc GetHostInfo(GetHostInfoRequest) returns (GetHostInfoResponse) {}
+
+    // StageAzureFileShare mount azure file share
+    rpc StageAzureFileShare(StageAzureFileShareRequest) returns (StageAzureFileShareResponse) {}
+    
+    // Mount bind
+    rpc MountBind(MountBindRequest) returns (MountBindResponse) {}
+}
+
+message MountBindRequest {
+    string source = 1;
+    string mountPoint = 2;
+}
+
+message MountBindResponse {
+    string StdOut = 1;
+    string StdError = 2;
+    sfixed32 ExitCode = 3;
+}
+
+message StageAzureFileShareRequest {
+    string account = 1;
+    string key = 2;
+    string share = 3;
+    string mountPoint = 4;
+}
+
+message StageAzureFileShareResponse {
+    string StdOut = 1;
+    string StdError = 2;
+    sfixed32 ExitCode = 3;
+}
+
+message WriteFileRequest {
+    string directory = 1;
+    string filename = 2;
+    bytes content = 3;
+    string digest = 4;
+    string fileMode = 5;
+}
+
+message WriteFileResponse {
+    string digest = 1;
+}
+
+message WriteFilesRequest {
+   repeated WriteFileRequest files = 1;
+}
+
+message WriteFilesResponse {
+    map<string,string> digests = 1;
+}
+
+message GetHostInfoRequest {
+}
+
+message GetHostInfoResponse {
+    string hostName = 1;
+}
+
+message ReadContainerLogsRequest {
+    // ID of the container for which to retrieve status.
+    string container_id = 1;
+}
+
+// TODO: May need to add more params to handle log rollover support
+message ReadContainerLogsResponse {
+    // Log file contents associated to
+    string file_name = 1;
+    // The contents added in this update
+    string contents = 2;
+}
