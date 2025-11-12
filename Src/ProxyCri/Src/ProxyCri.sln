@@ -1,0 +1,55 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.11.35219.272
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ProxyCri", "ProxyCri\ProxyCri.csproj", "{3677F6F9-3C12-43C2-B2C8-2C040C6E1BCB}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "VirtualCriClient", "VirtualCriClient\VirtualCriClient.csproj", "{AF17A2BC-F464-4960-B96C-BF1698B72227}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "VirtualCriClient.Common", "VirtualCriClient.Common\VirtualCriClient.Common.csproj", "{A7D0F6C3-D322-4753-8684-246EEB9E4CB2}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "VirtualCriClient.SandboxProviders.ACI", "VirtualCriClient.SandboxProviders.ACI\VirtualCriClient.SandboxProviders.ACI.csproj", "{A7E9AAC0-2542-419D-B89D-2D55EA9670DC}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ProxyCriTests", "ProxyCriTests\ProxyCriTests.csproj", "{4DB3A279-846C-268D-0512-5D91FF7F9ECB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "vncli", "VirtualNodeCLI\vncli.csproj", "{FFB75871-0D75-CABF-609B-6B628588B6AF}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{3677F6F9-3C12-43C2-B2C8-2C040C6E1BCB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3677F6F9-3C12-43C2-B2C8-2C040C6E1BCB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3677F6F9-3C12-43C2-B2C8-2C040C6E1BCB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3677F6F9-3C12-43C2-B2C8-2C040C6E1BCB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AF17A2BC-F464-4960-B96C-BF1698B72227}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AF17A2BC-F464-4960-B96C-BF1698B72227}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AF17A2BC-F464-4960-B96C-BF1698B72227}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AF17A2BC-F464-4960-B96C-BF1698B72227}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A7D0F6C3-D322-4753-8684-246EEB9E4CB2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A7D0F6C3-D322-4753-8684-246EEB9E4CB2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A7D0F6C3-D322-4753-8684-246EEB9E4CB2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A7D0F6C3-D322-4753-8684-246EEB9E4CB2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A7E9AAC0-2542-419D-B89D-2D55EA9670DC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A7E9AAC0-2542-419D-B89D-2D55EA9670DC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A7E9AAC0-2542-419D-B89D-2D55EA9670DC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A7E9AAC0-2542-419D-B89D-2D55EA9670DC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4DB3A279-846C-268D-0512-5D91FF7F9ECB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4DB3A279-846C-268D-0512-5D91FF7F9ECB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4DB3A279-846C-268D-0512-5D91FF7F9ECB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4DB3A279-846C-268D-0512-5D91FF7F9ECB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FFB75871-0D75-CABF-609B-6B628588B6AF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FFB75871-0D75-CABF-609B-6B628588B6AF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FFB75871-0D75-CABF-609B-6B628588B6AF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FFB75871-0D75-CABF-609B-6B628588B6AF}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {5C7DA52B-4612-46CE-A331-5324DE2F59A6}
+	EndGlobalSection
+EndGlobal
