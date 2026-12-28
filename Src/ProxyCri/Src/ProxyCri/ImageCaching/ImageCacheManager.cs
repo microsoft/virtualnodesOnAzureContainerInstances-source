@@ -9,7 +9,6 @@ namespace ProxyCri.ImageCaching
     using System.Net;
     using System.Threading;
     using ProxyCri.Extensions;
-    using IdentityModel;
     using k8s;
     using k8s.Models;
     using ProxyCri.ImageResolver.Model;
